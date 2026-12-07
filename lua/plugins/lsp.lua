@@ -154,6 +154,11 @@ return {
     },
     enabled = nixInfo(false, 'settings', 'cats', 'lsp'),
     after = function()
+      vim.filetype.add {
+        extension = {
+          tf = 'terraform',
+        },
+      }
       local opts = {
         category_servers = {
           bash = 'bashls',
@@ -173,7 +178,7 @@ return {
           qml = 'qmlls',
           rust = 'rust_analyzer',
           sql = 'sqls',
-          terraform = 'terraformls',
+          terraform = 'tofu_ls',
           ts = { 'eslint', 'tailwindcss', 'ts_ls', 'denols' },
           xml = 'lemminx',
           yaml = 'yamlls',
